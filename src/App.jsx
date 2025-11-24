@@ -71,9 +71,9 @@ const App = () => {
       label: "Event Organizer",
     },
     {
-      component: <SummaryPage />,   // <-- FINAL STEP
+      component: <SummaryPage selection={selection} />,
       label: "Summary",
-    },
+    }
   ];
 
   const isLastStep = step === steps.length - 1;

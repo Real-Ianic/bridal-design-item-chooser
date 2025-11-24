@@ -1,23 +1,61 @@
-import React from 'react';
-import { Card, CardContent } from "@/components/ui/card";
+import React from "react";
+import { Card, CardContent, Typography, Box } from "@mui/material";
 import { motion } from "framer-motion";
 
-export default function SummaryPage() {
+export default function SummaryPage({ selection = {} }) {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="w-full h-full p-4"
+            style={{ width: "100%", height: "100%" }}
         >
-            <h1 className="text-3xl font-bold mb-4">Summary</h1>
+            <Typography variant="h4" fontWeight="bold" mb={3}>
+                Summary
+            </Typography>
 
-            <Card className="shadow-md rounded-xl p-4">
+            <Card elevation={3} sx={{ borderRadius: 3, p: 2 }}>
                 <CardContent>
-                    <p className="text-gray-600">
-                        This is your summary page. Add whatever content you want here.
-                    </p>
+
+                    <Typography variant="h6" fontWeight="bold" gutterBottom>
+                        Selected Options
+                    </Typography>
+
+                    <Box mt={2}>
+                        <Typography color="text.secondary">
+                            <strong>Dress:</strong>{" "}
+                            {selection?.dress?.name || "Not selected"}
+                        </Typography>
+
+                        <Typography color="text.secondary">
+                            <strong>Videographer:</strong>{" "}
+                            {selection?.videographer?.name || "Not selected"}
+                        </Typography>
+
+                        <Typography color="text.secondary">
+                            <strong>Photographer:</strong>{" "}
+                            {selection?.photographer?.name || "Not selected"}
+                        </Typography>
+
+                        <Typography color="text.secondary">
+                            <strong>Organizer:</strong>{" "}
+                            {selection?.organizer?.name || "Not selected"}
+                        </Typography>
+                    </Box>
+
+                    <Box mt={3} pt={2} borderTop="1px solid #e0e0e0">
+                        <Typography variant="h6" fontWeight="bold">
+                            Total Price:{" "}
+                            {(selection.dress?.price || 0) +
+                                (selection.videographer?.price || 0) +
+                                (selection.photographer?.price || 0) +
+                                (selection.organizer?.price || 0)
+                            }{" "}
+                            USD
+                        </Typography>
+                    </Box>
+
                 </CardContent>
             </Card>
         </motion.div>
